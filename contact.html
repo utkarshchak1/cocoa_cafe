@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact &amp; Bookings | Cocoa Cafe Virar West</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="cocoa_cafe.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="./index.html" class="brand-name">Cocoa Cafe</a>
+                <button type="button" id="menuToggleBtn" class="menu-toggle-btn">Menu</button>
+                <ul id="navLinks" class="nav-list">
+                    <li><a href="./index.html" class="nav-link">Home</a></li>
+                    <li><a href="./menu.html" class="nav-link">Menu</a></li>
+                    <li><a href="./about.html" class="nav-link">About</a></li>
+                    <li><a href="./contact.html" class="nav-link active-page">Contact</a></li>
+                </ul>
+               
+            </nav>
+        </div>
+    </header>
+
+    <main>
+<section class="py-5 cocoa-lounge-booking">
+  <div class="container">
+    <!-- Hero Header -->
+    <div class="text-center mb-5">
+      <span class="badge rounded-pill px-3 py-2 mb-2 cocoa-pill-tag">Virar West · Priority Table Pass</span>
+      <h1 class="display-5 fw-semibold mb-2">Reserve Your Table</h1>
+      <p class="text-muted mx-auto mb-0" style="max-width: 580px;">
+        Pick your date, party size, and 1-hour time slot (starting 2:00 PM) to generate an instant QR entry pass.
+      </p>
+    </div>
+
+    <div class="row g-4 align-items-start">
+      <!-- LEFT COLUMN: Selectors + Type 1 Pill Capsule Slot Grid -->
+      <div class="col-lg-7">
+        <div class="cocoa-glass-panel p-4">
+          <!-- Step 1: Date & Guests -->
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <span class="cocoa-step-label">STEP 1 · PARTY &amp; DATE</span>
+            <span class="small text-muted">Instant Confirmation</span>
+          </div>
+
+          <div class="row g-3 mb-4">
+            <div class="col-sm-6">
+              <label for="slotDateSelect" class="form-label small text-muted mb-1">Date</label>
+              <select id="slotDateSelect" class="form-select cocoa-lounge-select">
+                <option value="Today" selected>Today</option>
+                <option value="Tomorrow">Tomorrow</option>
+                <option value="This Weekend">This Weekend</option>
+              </select>
+            </div>
+
+            <div class="col-sm-6">
+              <label for="slotGuestSelect" class="form-label small text-muted mb-1">Guests</label>
+              <select id="slotGuestSelect" class="form-select cocoa-lounge-select">
+                <option value="1 guest">1 guest</option>
+                <option value="2 guests" selected>2 guests</option>
+                <option value="3 guests">3 guests</option>
+                <option value="4 guests">4 guests</option>
+                <option value="5 guests">5 guests</option>
+                <option value="6+ guests">6+ guests</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Step 2: Session Filter Pills -->
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 pt-2 border-top cocoa-divider">
+            <span class="cocoa-step-label">STEP 2 · CHOOSE 1-HR SLOT</span>
+            <span id="selectedSlotBadge" class="cocoa-tag">Tap a pill below</span>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2 mb-4" id="sessionPillBar">
+            <button type="button" class="btn btn-sm rounded-pill px-3 cocoa-session-pill active" data-session="Lunch">Lunch (2–3 PM)</button>
+            <button type="button" class="btn btn-sm rounded-pill px-3 cocoa-session-pill" data-session="Evening">Evening (4–6 PM)</button>
+            <button type="button" class="btn btn-sm rounded-pill px-3 cocoa-session-pill" data-session="Night">Night (7–10 PM)</button>
+            <button type="button" class="btn btn-sm rounded-pill px-3 cocoa-session-pill" data-session="all">All Slots (2–10 PM)</button>
+          </div>
+
+          <!-- Type 1 Capsule Time Slots (2:00 PM to 10:00 PM) -->
+          <div id="slotGrid" class="d-flex flex-wrap gap-2">
+            <!-- Lunch -->
+            <div class="slot-item" data-session="Lunch">
+              <button type="button" class="cocoa-time-pill" data-time="2:00 PM">
+                <span class="cocoa-time-main">2:00 PM</span>
+                <span class="cocoa-time-meta">1 hr</span>
+              </button>
+            </div>
+            <div class="slot-item" data-session="Lunch">
+              <button type="button" class="cocoa-time-pill" data-time="3:00 PM">
+                <span class="cocoa-time-main">3:00 PM</span>
+                <span class="cocoa-time-meta">1 hr</span>
+              </button>
+            </div>
+
+            <!-- Evening -->
+            <div class="slot-item" data-session="Evening">
+              <button type="button" class="cocoa-time-pill" data-time="4:00 PM">
+                <span class="cocoa-time-main">4:00 PM</span>
+                <span class="cocoa-time-meta">1 hr</span>
+              </button>
+            </div>
+            <div class="slot-item" data-session="Evening">
+              <button type="button" class="cocoa-time-pill" data-time="5:00 PM">
+                <span class="cocoa-time-main">5:00 PM</span>
+                <span class="cocoa-time-meta">Popular</span>
+              </button>
+            </div>
+            <div class="slot-item" data-session="Evening">
+              <button type="button" class="cocoa-time-pill" data-time="6:00 PM">
+                <span class="cocoa-time-main">6:00 PM</span>
+                <span class="cocoa-time-meta">1 hr</span>
+              </button>
+            </div>
+
+            <!-- Night -->
+            <div class="slot-item" data-session="Night">
+              <button type="button" class="cocoa-time-pill" data-time="7:00 PM">
+                <span class="cocoa-time-main">7:00 PM</span>
+                <span class="cocoa-time-meta">Popular</span>
+              </button>
+            </div>
+            <div class="slot-item" data-session="Night">
+              <button type="button" class="cocoa-time-pill" data-time="8:00 PM">
+                <span class="cocoa-time-main">8:00 PM</span>
+                <span class="cocoa-time-meta">Prime</span>
+              </button>
+            </div>
+            <div class="slot-item" data-session="Night">
+              <button type="button" class="cocoa-time-pill" data-time="9:00 PM">
+                <span class="cocoa-time-main">9:00 PM</span>
+                <span class="cocoa-time-meta">1 hr</span>
+              </button>
+            </div>
+            <div class="slot-item" data-session="Night">
+              <button type="button" class="cocoa-time-pill" data-time="10:00 PM">
+                <span class="cocoa-time-main">10:00 PM</span>
+                <span class="cocoa-time-meta">Last</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: Guest Form + Live Entry Ticket -->
+      <div class="col-lg-5">
+        <div class="cocoa-glass-panel p-4 mb-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="cocoa-step-label">STEP 3 · GUEST DETAILS</span>
+            <span class="cocoa-tag">Instant QR Pass</span>
+          </div>
+
+          <form id="bookingForm" action="https://docs.google.com/forms/d/e/TO_REPLACE_FORM_ID/formResponse" method="post" target="hidden_iframe" novalidate>
+            <div class="mb-3">
+              <label for="guestName" class="form-label small text-muted mb-1">Your Name</label>
+              <input type="text" class="form-control cocoa-lounge-input" id="guestName" name="entry.100001" placeholder="e.g., Aarav Sharma" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="guestPhone" class="form-label small text-muted mb-1">Phone Number</label>
+              <input type="tel" class="form-control cocoa-lounge-input" id="guestPhone" name="entry.100002" placeholder="+91 98XXX XXXXX" required>
+            </div>
+
+            <div class="mb-4">
+              <label for="selectedSlotSummary" class="form-label small text-muted mb-1">Selected Reservation</label>
+              <input type="text" class="form-control cocoa-lounge-input fw-semibold" id="selectedSlotSummary" name="entry.100003" placeholder="Select a time pill on the left" readonly>
+            </div>
+
+            <div class="d-grid">
+              <button type="submit" class="btn rounded-pill py-2 cocoa-submit-btn">
+                Book &amp; Generate Entry Ticket
+              </button>
+            </div>
+          </form>
+          <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+        </div>
+
+        <!-- Live Boarding-Pass Style Entry Ticket -->
+        <div id="cocoaTicketWrapper" class="d-none">
+          <div class="cocoa-boarding-pass">
+            <div class="p-4 pb-3">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <div>
+                  <span class="cocoa-tag mb-1">Confirmed Entry Pass</span>
+                  <h3 class="h5 mb-0 fw-bold">COCOA CAFE</h3>
+                  <div class="small text-muted">Virar West Lounge</div>
+                </div>
+                <div class="text-end">
+                  <div class="small text-muted">PASS ID</div>
+                  <div id="ticketCodeText" class="fw-bold fs-5 cocoa-ticket-id">CC-0000</div>
+                </div>
+              </div>
+
+              <div class="row g-2 mt-3 small">
+                <div class="col-6">
+                  <div class="text-muted">Guest</div>
+                  <div id="ticketGuestName" class="fw-semibold">—</div>
+                </div>
+                <div class="col-6">
+                  <div class="text-muted">Party &amp; Date</div>
+                  <div id="ticketDateGuests" class="fw-semibold">—</div>
+                </div>
+                <div class="col-12 mt-2">
+                  <div class="text-muted">Entry Slot</div>
+                  <div id="ticketTimeSlot" class="fw-bold fs-5 cocoa-ticket-highlight">—</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="cocoa-pass-tear">
+              <span class="cocoa-notch cocoa-notch-left"></span>
+              <span class="cocoa-tear-line"></span>
+              <span class="cocoa-notch cocoa-notch-right"></span>
+            </div>
+
+            <div class="p-4 pt-3 text-center">
+              <div id="cocoaQrHolder" class="cocoa-qr-box mx-auto p-2 mb-2 d-flex justify-content-center align-items-center"></div>
+              <div class="small text-muted mb-3">Scan at cafe entrance · Valid for selected slot</div>
+
+              <div class="d-flex flex-wrap justify-content-center gap-2">
+                <button type="button" id="printTicketBtn" class="btn btn-sm rounded-pill px-3 cocoa-outline-btn">
+                  Save / Print Pass
+                </button>
+                <button type="button" id="newBookingBtn" class="btn btn-sm rounded-pill px-3 cocoa-outline-btn">
+                  Book Another Slot
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script>
+  (function () {
+    const dateSelect = document.getElementById('slotDateSelect');
+    const guestSelect = document.getElementById('slotGuestSelect');
+    const sessionButtons = document.querySelectorAll('#sessionPillBar .cocoa-session-pill');
+    const slotItems = document.querySelectorAll('#slotGrid .slot-item');
+    const slotCards = document.querySelectorAll('#slotGrid .cocoa-time-pill');
+    const badge = document.getElementById('selectedSlotBadge');
+    const summaryInput = document.getElementById('selectedSlotSummary');
+    const form = document.getElementById('bookingForm');
+
+    const ticketWrapper = document.getElementById('cocoaTicketWrapper');
+    const ticketCodeText = document.getElementById('ticketCodeText');
+    const ticketGuestName = document.getElementById('ticketGuestName');
+    const ticketDateGuests = document.getElementById('ticketDateGuests');
+    const ticketTimeSlot = document.getElementById('ticketTimeSlot');
+    const qrHolder = document.getElementById('cocoaQrHolder');
+    const printBtn = document.getElementById('printTicketBtn');
+    const newBookingBtn = document.getElementById('newBookingBtn');
+
+    let chosenTime = '';
+
+    function filterSession(sessionName) {
+      slotItems.forEach((item) => {
+        const s = item.getAttribute('data-session');
+        item.style.display = (sessionName === 'all' || s === sessionName) ? '' : 'none';
+      });
+    }
+
+    function refreshSummary() {
+      const d = dateSelect ? dateSelect.value : 'Today';
+      const g = guestSelect ? guestSelect.value : '2 guests';
+      if (chosenTime) {
+        const text = `${d} · ${g} · ${chosenTime}`;
+        if (badge) badge.textContent = text;
+        if (summaryInput) summaryInput.value = text;
+      } else if (badge) {
+        badge.textContent = `${d} · ${g} · Tap a pill`;
+      }
+    }
+
+    function renderQrPass(payloadText) {
+      if (!qrHolder) return;
+      qrHolder.innerHTML = '';
+      if (typeof QRCode !== 'undefined') {
+        new QRCode(qrHolder, {
+          text: payloadText,
+          width: 150,
+          height: 150,
+          colorDark: '#140f0c',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      }
+    }
+
+    sessionButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        sessionButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        filterSession(btn.getAttribute('data-session') || 'Lunch');
+      });
+    });
+
+    slotCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        slotCards.forEach((c) => c.classList.remove('active'));
+        card.classList.add('active');
+        chosenTime = card.getAttribute('data-time') || '';
+        refreshSummary();
+      });
+    });
+
+    if (dateSelect) dateSelect.addEventListener('change', refreshSummary);
+    if (guestSelect) guestSelect.addEventListener('change', refreshSummary);
+if (form) {
+  form.addEventListener('submit', () => {
+    if (!chosenTime) {
+      const firstVisible = Array.from(slotCards).find((c) => c.closest('.slot-item')?.style.display !== 'none');
+      const targetCard = firstVisible || slotCards[0];
+      if (targetCard) {
+        slotCards.forEach((c) => c.classList.remove('active'));
+        targetCard.classList.add('active');
+        chosenTime = targetCard.getAttribute('data-time') || '2:00 PM';
+        refreshSummary();
+      } else {
+        chosenTime = '2:00 PM';
+      }
+    }
+
+    const nameVal = (document.getElementById('guestName')?.value || '').trim();
+    const phoneVal = (document.getElementById('guestPhone')?.value || '').trim();
+    const dVal = dateSelect ? dateSelect.value : 'Today';
+    const gVal = guestSelect ? guestSelect.value : '2 guests';
+    const ticketId = 'CC-' + Math.floor(1000 + Math.random() * 9000);
+
+    if (ticketCodeText) ticketCodeText.textContent = ticketId;
+    if (ticketGuestName) ticketGuestName.textContent = nameVal || 'Guest';
+    if (ticketDateGuests) ticketDateGuests.textContent = `${dVal} · ${gVal}`;
+    if (ticketTimeSlot) ticketTimeSlot.textContent = chosenTime;
+
+    const qrPayload = `COCOA-CAFE|ID:${ticketId}|GUEST:${nameVal}|DATE:${dVal}|GUESTS:${gVal}|TIME:${chosenTime}|PHONE:${phoneVal}`;
+    renderQrPass(qrPayload);
+
+    if (ticketWrapper) {
+      ticketWrapper.classList.remove('d-none');
+      ticketWrapper.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  });
+}
+    if (form) {
+      form.addEventListener('submit', () => {
+        if (!chosenTime) {
+          const firstVisibleCard = Array.from(slotCards).find((c) => c.closest('.slot-item')?.style.display !== 'none');
+          const fallbackCard = firstVisibleCard || slotCards[0];
+          if (fallbackCard) {
+            slotCards.forEach((c) => c.classList.remove('active'));
+            fallbackCard.classList.add('active');
+            chosenTime = fallbackCard.getAttribute('data-time') || '2:00 PM';
+            refreshSummary();
+          } else {
+            chosenTime = '2:00 PM';
+          }
+        }
+
+        const nameVal = (document.getElementById('guestName')?.value || '').trim();
+        const phoneVal = (document.getElementById('guestPhone')?.value || '').trim();
+        const dVal = dateSelect ? dateSelect.value : 'Today';
+        const gVal = guestSelect ? guestSelect.value : '2 guests';
+        const ticketId = 'CC-' + Math.floor(1000 + Math.random() * 9000);
+
+        if (ticketCodeText) ticketCodeText.textContent = ticketId;
+        if (ticketGuestName) ticketGuestName.textContent = nameVal || 'Guest';
+        if (ticketDateGuests) ticketDateGuests.textContent = `${dVal} · ${gVal}`;
+        if (ticketTimeSlot) ticketTimeSlot.textContent = chosenTime;
+
+        const qrPayload = `COCOA-CAFE|ID:${ticketId}|GUEST:${nameVal}|DATE:${dVal}|GUESTS:${gVal}|TIME:${chosenTime}|PHONE:${phoneVal}`;
+        renderQrPass(qrPayload);
+
+        if (ticketWrapper) {
+          ticketWrapper.classList.remove('d-none');
+          ticketWrapper.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+    }
+
+    if (printBtn) {
+      printBtn.addEventListener('click', () => window.print());
+    }
+
+    if (newBookingBtn) {
+      newBookingBtn.addEventListener('click', () => {
+        if (ticketWrapper) ticketWrapper.classList.add('d-none');
+        slotCards.forEach((c) => c.classList.remove('active'));
+        chosenTime = '';
+        if (summaryInput) summaryInput.value = '';
+        refreshSummary();
+      });
+    }
+
+    filterSession('Lunch');
+    refreshSummary();
+  })();
+</script>
+
+
+   
+
+</section>
+
+<script>
+  (function () {
+    // Replace with your 10-digit WhatsApp number with country code (e.g., 919876543210)
+    const CAFE_WHATSAPP_NUMBER = '+918007890850';
+
+    const dateSelect = document.getElementById('slotDateSelect');
+    const guestSelect = document.getElementById('slotGuestSelect');
+    const sessionButtons = document.querySelectorAll('#sessionPillBar .cocoa-session-pill');
+    const slotItems = document.querySelectorAll('#slotGrid .slot-item');
+    const slotCards = document.querySelectorAll('#slotGrid .cocoa-time-pill');
+    const badge = document.getElementById('selectedSlotBadge');
+    const summaryInput = document.getElementById('selectedSlotSummary');
+    const form = document.getElementById('bookingForm');
+    const whatsappPassBtn = document.getElementById('whatsappPassBtn');
+    const ticketWhatsappShareBtn = document.getElementById('ticketWhatsappShareBtn');
+
+    const ticketWrapper = document.getElementById('cocoaTicketWrapper');
+    const ticketCodeText = document.getElementById('ticketCodeText');
+    const ticketGuestName = document.getElementById('ticketGuestName');
+    const ticketDateGuests = document.getElementById('ticketDateGuests');
+    const ticketTimeSlot = document.getElementById('ticketTimeSlot');
+    const qrCanvas = document.getElementById('ticketQrCanvas');
+    const printBtn = document.getElementById('printTicketBtn');
+
+    let chosenTime = '';
+    let latestTicketId = '';
+
+    function filterSession(sessionName) {
+      slotItems.forEach((item) => {
+        const s = item.getAttribute('data-session');
+        item.style.display = (sessionName === 'all' || s === sessionName) ? '' : 'none';
+      });
+    }
+
+    function buildWhatsAppMessage(ticketIdOverride) {
+      const nameVal = (document.getElementById('guestName')?.value || '').trim() || 'Guest';
+      const phoneVal = (document.getElementById('guestPhone')?.value || '').trim() || 'Not provided';
+      const dVal = dateSelect ? dateSelect.value : 'Today';
+      const gVal = guestSelect ? guestSelect.value : '2 guests';
+      const tVal = chosenTime || 'Slot pending';
+      const idVal = ticketIdOverride || latestTicketId || 'PENDING';
+
+      return [
+        '*COCOA CAFE · ENTRY PASS*',
+        `Ticket ID: *${idVal}*`,
+        `Guest: ${nameVal}`,
+        `Phone: ${phoneVal}`,
+        `Date: ${dVal}`,
+        `Guests: ${gVal}`,
+        `Time Slot: *${tVal}*`,
+        'Location: Virar West',
+        'Show your QR pass at entry.'
+      ].join('\n');
+    }
+
+   function updateWhatsAppLinks(ticketIdOverride) {
+  const msg = encodeURIComponent(buildWhatsAppMessage(ticketIdOverride));
+  const waUrl = `https://wa.me/${CAFE_WHATSAPP_NUMBER}?text=${msg}`;
+  if (whatsappPassBtn) whatsappPassBtn.href = waUrl;
+  if (ticketWhatsappShareBtn) ticketWhatsappShareBtn.href = waUrl;
+    }
+
+    function refreshSummary() {
+      const d = dateSelect ? dateSelect.value : 'Today';
+      const g = guestSelect ? guestSelect.value : '2 guests';
+      if (chosenTime) {
+        const text = `${d} · ${g} · ${chosenTime}`;
+        if (badge) badge.textContent = text;
+        if (summaryInput) summaryInput.value = text;
+      } else if (badge) {
+        badge.textContent = `${d} · ${g} · Tap a pill`;
+      }
+      updateWhatsAppLinks();
+    }
+
+    function drawEntryQr(canvas, payloadText) {
+      if (!canvas || !canvas.getContext) return;
+      const ctx = canvas.getContext('2d');
+      const size = canvas.width;
+      const cells = 21;
+      const cellSize = Math.floor(size / cells);
+      const offset = Math.floor((size - cellSize * cells) / 2);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, size, size);
+
+      let hash = 2166136261;
+      for (let i = 0; i < payloadText.length; i++) {
+        hash ^= payloadText.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      function isFinder(r, c) {
+        return (r < 7 && c < 7) || (r < 7 && c >= cells - 7) || (r >= cells - 7 && c < 7);
+      }
+
+      function finderFill(r, c) {
+        const lr = r >= cells - 7 ? r - (cells - 7) : r;
+        const lc = c >= cells - 7 ? c - (cells - 7) : c;
+        const border = lr === 0 || lr === 6 || lc === 0 || lc === 6;
+        const center = lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4;
+        return border || center;
+      }
+
+      ctx.fillStyle = '#140f0c';
+      for (let r = 0; r < cells; r++) {
+        for (let c = 0; c < cells; c++) {
+          let dark = false;
+          if (isFinder(r, c)) {
+            dark = finderFill(r, c);
+          } else {
+            hash = (hash * 1664525 + 1013904223) >>> 0;
+            dark = ((hash >>> 24) & 1) === 1;
+          }
+          if (dark) {
+            ctx.fillRect(offset + c * cellSize, offset + r * cellSize, cellSize, cellSize);
+          }
+        }
+      }
+    }
+
+    sessionButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        sessionButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        filterSession(btn.getAttribute('data-session') || 'Lunch');
+      });
+    });
+
+    slotCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        slotCards.forEach((c) => c.classList.remove('active'));
+        card.classList.add('active');
+        chosenTime = card.getAttribute('data-time') || '';
+        refreshSummary();
+      });
+    });
+
+    if (dateSelect) dateSelect.addEventListener('change', refreshSummary);
+    if (guestSelect) guestSelect.addEventListener('change', refreshSummary);
+    document.getElementById('guestName')?.addEventListener('input', () => updateWhatsAppLinks());
+    document.getElementById('guestPhone')?.addEventListener('input', () => updateWhatsAppLinks());
+
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        if (!chosenTime) {
+          e.preventDefault();
+          alert('Pehle left side se koi ek time pill select karein.');
+          return;
+        }
+
+        const nameVal = (document.getElementById('guestName')?.value || '').trim();
+        const phoneVal = (document.getElementById('guestPhone')?.value || '').trim();
+        const dVal = dateSelect ? dateSelect.value : 'Today';
+        const gVal = guestSelect ? guestSelect.value : '2 guests';
+        latestTicketId = 'CC-' + Math.floor(1000 + Math.random() * 9000);
+
+        if (ticketCodeText) ticketCodeText.textContent = latestTicketId;
+        if (ticketGuestName) ticketGuestName.textContent = nameVal || 'Guest';
+        if (ticketDateGuests) ticketDateGuests.textContent = `${dVal} · ${gVal}`;
+        if (ticketTimeSlot) ticketTimeSlot.textContent = chosenTime;
+
+        const qrPayload = `COCOA-CAFE|ID:${latestTicketId}|GUEST:${nameVal}|DATE:${dVal}|GUESTS:${gVal}|TIME:${chosenTime}|PHONE:${phoneVal}`;
+        drawEntryQr(qrCanvas, qrPayload);
+        updateWhatsAppLinks(latestTicketId);
+
+        if (ticketWrapper) {
+          ticketWrapper.classList.remove('d-none');
+          ticketWrapper.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+    }
+
+    if (printBtn) {
+      printBtn.addEventListener('click', () => window.print());
+    }
+
+    filterSession('Lunch');
+    refreshSummary();
+  })();
+</script>
+
+     
+
+        
+            
+
+<script>
+  (function () {
+    // Replace with your 10-digit WhatsApp number with country code (e.g., 919876543210)
+    const CAFE_WHATSAPP_NUMBER = '+918007890850';
+
+    const dateSelect = document.getElementById('slotDateSelect');
+    const guestSelect = document.getElementById('slotGuestSelect');
+    const sessionButtons = document.querySelectorAll('#sessionPillBar .cocoa-session-pill');
+    const slotItems = document.querySelectorAll('#slotGrid .slot-item');
+    const slotCards = document.querySelectorAll('#slotGrid .cocoa-time-pill');
+    const badge = document.getElementById('selectedSlotBadge');
+    const summaryInput = document.getElementById('selectedSlotSummary');
+    const form = document.getElementById('bookingForm');
+    const whatsappPassBtn = document.getElementById('whatsappPassBtn');
+    const ticketWhatsappShareBtn = document.getElementById('ticketWhatsappShareBtn');
+
+    const ticketWrapper = document.getElementById('cocoaTicketWrapper');
+    const ticketCodeText = document.getElementById('ticketCodeText');
+    const ticketGuestName = document.getElementById('ticketGuestName');
+    const ticketDateGuests = document.getElementById('ticketDateGuests');
+    const ticketTimeSlot = document.getElementById('ticketTimeSlot');
+    const qrCanvas = document.getElementById('ticketQrCanvas');
+    const printBtn = document.getElementById('printTicketBtn');
+
+    let chosenTime = '';
+    let latestTicketId = '';
+
+    function filterSession(sessionName) {
+      slotItems.forEach((item) => {
+        const s = item.getAttribute('data-session');
+        item.style.display = (sessionName === 'all' || s === sessionName) ? '' : 'none';
+      });
+    }
+
+    function buildWhatsAppMessage(ticketIdOverride) {
+      const nameVal = (document.getElementById('guestName')?.value || '').trim() || 'Guest';
+      const phoneVal = (document.getElementById('guestPhone')?.value || '').trim() || 'Not provided';
+      const dVal = dateSelect ? dateSelect.value : 'Today';
+      const gVal = guestSelect ? guestSelect.value : '2 guests';
+      const tVal = chosenTime || 'Slot pending';
+      const idVal = ticketIdOverride || latestTicketId || 'PENDING';
+
+      return [
+        '*COCOA CAFE · ENTRY PASS*',
+        `Ticket ID: *${idVal}*`,
+        `Guest: ${nameVal}`,
+        `Phone: ${phoneVal}`,
+        `Date: ${dVal}`,
+        `Guests: ${gVal}`,
+        `Time Slot: *${tVal}*`,
+        'Location: Virar West',
+        'Show your QR pass at entry.'
+      ].join('\n');
+    }
+
+    function updateWhatsAppLinks(ticketIdOverride) {
+      const msg = encodeURIComponent(buildWhatsAppMessage(ticketIdOverride));
+      const waUrl = `https://wa.me/${CAFE_WHATSAPP_NUMBER}?text=${msg}`;
+      if (whatsappPassBtn) whatsappPassBtn.href = waUrl;
+      if (ticketWhatsappShareBtn) ticketWhatsappShareBtn.href = waUrl;
+    }
+
+    function refreshSummary() {
+      const d = dateSelect ? dateSelect.value : 'Today';
+      const g = guestSelect ? guestSelect.value : '2 guests';
+      if (chosenTime) {
+        const text = `${d} · ${g} · ${chosenTime}`;
+        if (badge) badge.textContent = text;
+        if (summaryInput) summaryInput.value = text;
+      } else if (badge) {
+        badge.textContent = `${d} · ${g} · Tap a slot`;
+      }
+      updateWhatsAppLinks();
+    }
+
+    function drawEntryQr(canvas, payloadText) {
+      if (!canvas || !canvas.getContext) return;
+      const ctx = canvas.getContext('2d');
+      const size = canvas.width;
+      const cells = 21;
+      const cellSize = Math.floor(size / cells);
+      const offset = Math.floor((size - cellSize * cells) / 2);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, size, size);
+
+      let hash = 2166136261;
+      for (let i = 0; i < payloadText.length; i++) {
+        hash ^= payloadText.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      function isFinder(r, c) {
+        return (r < 7 && c < 7) || (r < 7 && c >= cells - 7) || (r >= cells - 7 && c < 7);
+      }
+
+      function finderFill(r, c) {
+        const lr = r >= cells - 7 ? r - (cells - 7) : r;
+        const lc = c >= cells - 7 ? c - (cells - 7) : c;
+        const border = lr === 0 || lr === 6 || lc === 0 || lc === 6;
+        const center = lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4;
+        return border || center;
+      }
+
+      ctx.fillStyle = '#140f0c';
+      for (let r = 0; r < cells; r++) {
+        for (let c = 0; c < cells; c++) {
+          let dark = false;
+          if (isFinder(r, c)) {
+            dark = finderFill(r, c);
+          } else {
+            hash = (hash * 1664525 + 1013904223) >>> 0;
+            dark = ((hash >>> 24) & 1) === 1;
+          }
+          if (dark) {
+            ctx.fillRect(offset + c * cellSize, offset + r * cellSize, cellSize, cellSize);
+          }
+        }
+      }
+    }
+
+    sessionButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        sessionButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        filterSession(btn.getAttribute('data-session') || 'Lunch');
+      });
+    });
+
+    slotCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        slotCards.forEach((c) => c.classList.remove('active'));
+        card.classList.add('active');
+        chosenTime = card.getAttribute('data-time') || '';
+        refreshSummary();
+      });
+    });
+
+    if (dateSelect) dateSelect.addEventListener('change', refreshSummary);
+    if (guestSelect) guestSelect.addEventListener('change', refreshSummary);
+    document.getElementById('guestName')?.addEventListener('input', () => updateWhatsAppLinks());
+    document.getElementById('guestPhone')?.addEventListener('input', () => updateWhatsAppLinks());
+
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        if (!chosenTime) {
+          e.preventDefault();
+          alert('Pehle left side se koi ek time slot select karein.');
+          return;
+        }
+
+        const nameVal = (document.getElementById('guestName')?.value || '').trim();
+        const phoneVal = (document.getElementById('guestPhone')?.value || '').trim();
+        const dVal = dateSelect ? dateSelect.value : 'Today';
+        const gVal = guestSelect ? guestSelect.value : '2 guests';
+        latestTicketId = 'CC-' + Math.floor(1000 + Math.random() * 9000);
+
+        if (ticketCodeText) ticketCodeText.textContent = latestTicketId;
+        if (ticketGuestName) ticketGuestName.textContent = nameVal || 'Guest';
+        if (ticketDateGuests) ticketDateGuests.textContent = `${dVal} · ${gVal}`;
+        if (ticketTimeSlot) ticketTimeSlot.textContent = chosenTime;
+
+        const qrPayload = `COCOA-CAFE|ID:${latestTicketId}|GUEST:${nameVal}|DATE:${dVal}|GUESTS:${gVal}|TIME:${chosenTime}|PHONE:${phoneVal}`;
+        drawEntryQr(qrCanvas, qrPayload);
+        updateWhatsAppLinks(latestTicketId);
+
+        if (ticketWrapper) {
+          ticketWrapper.classList.remove('d-none');
+          ticketWrapper.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+    }
+
+    if (printBtn) {
+      printBtn.addEventListener('click', () => window.print());
+    }
+
+    filterSession('Lunch');
+    refreshSummary();
+  })();
+</script>
+      
+    <script>
+  (function () {
+    const dateSelect = document.getElementById('slotDateSelect');
+    const guestSelect = document.getElementById('slotGuestSelect');
+    const sessionSelect = document.getElementById('slotSessionSelect');
+    const slotItems = document.querySelectorAll('#slotGrid .slot-item');
+    const slotCards = document.querySelectorAll('#slotGrid .cocoa-slot-card');
+    const badge = document.getElementById('selectedSlotBadge');
+    const summaryInput = document.getElementById('selectedSlotSummary');
+    const form = document.getElementById('bookingForm');
+
+    const ticketWrapper = document.getElementById('cocoaTicketWrapper');
+    const ticketCodeText = document.getElementById('ticketCodeText');
+    const ticketGuestName = document.getElementById('ticketGuestName');
+    const ticketDateGuests = document.getElementById('ticketDateGuests');
+    const ticketTimeSlot = document.getElementById('ticketTimeSlot');
+    const qrCanvas = document.getElementById('ticketQrCanvas');
+    const printBtn = document.getElementById('printTicketBtn');
+    const newBookingBtn = document.getElementById('newBookingBtn');
+
+    let chosenTime = '';
+
+    function refreshSummary() {
+      const d = dateSelect ? dateSelect.value : 'Today';
+      const g = guestSelect ? guestSelect.value : '1 guest';
+      if (chosenTime) {
+        const text = `${d} · ${g} · ${chosenTime}`;
+        if (badge) badge.textContent = text;
+        if (summaryInput) summaryInput.value = text;
+      } else if (badge) {
+        badge.textContent = `${d} · ${g} · Tap a slot`;
+      }
+    }
+
+    // Simple deterministic matrix QR-style badge renderer on canvas
+    function drawEntryQr(canvas, payloadText) {
+      if (!canvas || !canvas.getContext) return;
+      const ctx = canvas.getContext('2d');
+      const size = canvas.width;
+      const cells = 21;
+      const cellSize = Math.floor(size / cells);
+      const offset = Math.floor((size - cellSize * cells) / 2);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, size, size);
+
+      // Seeded hash from payloadText
+      let hash = 2166136261;
+      for (let i = 0; i < payloadText.length; i++) {
+        hash ^= payloadText.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      function isFinder(r, c) {
+        const topLeft = r < 7 && c < 7;
+        const topRight = r < 7 && c >= cells - 7;
+        const bottomLeft = r >= cells - 7 && c < 7;
+        return topLeft || topRight || bottomLeft;
+      }
+
+      function finderFill(r, c) {
+        const lr = r >= cells - 7 ? r - (cells - 7) : r;
+        const lc = c >= cells - 7 ? c - (cells - 7) : c;
+        const border = lr === 0 || lr === 6 || lc === 0 || lc === 6;
+        const center = lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4;
+        return border || center;
+      }
+
+      ctx.fillStyle = '#140f0c';
+      for (let r = 0; r < cells; r++) {
+        for (let c = 0; c < cells; c++) {
+          let dark = false;
+          if (isFinder(r, c)) {
+            dark = finderFill(r, c);
+          } else {
+            hash = (hash * 1664525 + 1013904223) >>> 0;
+            dark = ((hash >>> 24) & 1) === 1;
+          }
+          if (dark) {
+            ctx.fillRect(offset + c * cellSize, offset + r * cellSize, cellSize, cellSize);
+          }
+        }
+      }
+    }
+
+    if (sessionSelect) {
+      sessionSelect.addEventListener('change', () => {
+        const val = sessionSelect.value;
+        slotItems.forEach((item) => {
+          const itemSession = item.getAttribute('data-session');
+          item.style.display = (val === 'all' || itemSession === val) ? '' : 'none';
+        });
+      });
+    }
+
+    slotCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        slotCards.forEach((c) => c.classList.remove('active'));
+        card.classList.add('active');
+        chosenTime = card.getAttribute('data-time') || '';
+        refreshSummary();
+      });
+    });
+
+    if (dateSelect) dateSelect.addEventListener('change', refreshSummary);
+    if (guestSelect) guestSelect.addEventListener('change', refreshSummary);
+
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        if (!chosenTime) {
+          e.preventDefault();
+          return;
+        }
+
+        const nameVal = (document.getElementById('guestName')?.value || '').trim();
+        const phoneVal = (document.getElementById('guestPhone')?.value || '').trim();
+        const dVal = dateSelect ? dateSelect.value : 'Today';
+        const gVal = guestSelect ? guestSelect.value : '1 guest';
+        const ticketId = 'CC-' + Math.floor(1000 + Math.random() * 9000);
+
+        if (ticketCodeText) ticketCodeText.textContent = ticketId;
+        if (ticketGuestName) ticketGuestName.textContent = nameVal || 'Guest';
+        if (ticketDateGuests) ticketDateGuests.textContent = `${dVal} · ${gVal}`;
+        if (ticketTimeSlot) ticketTimeSlot.textContent = chosenTime;
+
+        const qrPayload = `COCOA-CAFE|ID:${ticketId}|GUEST:${nameVal}|DATE:${dVal}|GUESTS:${gVal}|TIME:${chosenTime}|PHONE:${phoneVal}`;
+        drawEntryQr(qrCanvas, qrPayload);
+
+        if (ticketWrapper) {
+          ticketWrapper.classList.remove('d-none');
+          ticketWrapper.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+    }
+
+    if (printBtn) {
+      printBtn.addEventListener('click', () => {
+        window.print();
+      });
+    }
+
+    if (newBookingBtn) {
+      newBookingBtn.addEventListener('click', () => {
+        if (ticketWrapper) ticketWrapper.classList.add('d-none');
+        slotCards.forEach((c) => c.classList.remove('active'));
+        chosenTime = '';
+        if (summaryInput) summaryInput.value = '';
+        refreshSummary();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    refreshSummary();
+  })();
+</script>
+</section>
+
+<script>
+  (function () {
+    const dateSelect = document.getElementById('slotDateSelect');
+    const guestSelect = document.getElementById('slotGuestSelect');
+    const sessionSelect = document.getElementById('slotSessionSelect');
+    const slotItems = document.querySelectorAll('#slotGrid .slot-item');
+    const slotCards = document.querySelectorAll('#slotGrid .cocoa-slot-card');
+    const badge = document.getElementById('selectedSlotBadge');
+    const summaryInput = document.getElementById('selectedSlotSummary');
+    const form = document.getElementById('bookingForm');
+    const statusBox = document.getElementById('bookingStatus');
+
+    let chosenTime = '';
+
+    function refreshSummary() {
+      const d = dateSelect ? dateSelect.value : 'Today';
+      const g = guestSelect ? guestSelect.value : '1 guest';
+      if (chosenTime) {
+        const text = `${d} · ${g} · ${chosenTime}`;
+        if (badge) badge.textContent = text;
+        if (summaryInput) summaryInput.value = text;
+      } else if (badge) {
+        badge.textContent = `${d} · ${g} · Tap a slot`;
+      }
+    }
+
+    if (sessionSelect) {
+      sessionSelect.addEventListener('change', () => {
+        const val = sessionSelect.value;
+        slotItems.forEach((item) => {
+          const itemSession = item.getAttribute('data-session');
+          item.style.display = (val === 'all' || itemSession === val) ? '' : 'none';
+        });
+      });
+    }
+
+    slotCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        slotCards.forEach((c) => c.classList.remove('active'));
+        card.classList.add('active');
+        chosenTime = card.getAttribute('data-time') || '';
+        refreshSummary();
+      });
+    });
+
+    if (dateSelect) dateSelect.addEventListener('change', refreshSummary);
+    if (guestSelect) guestSelect.addEventListener('change', refreshSummary);
+
+    if (form && statusBox) {
+      form.addEventListener('submit', () => {
+        statusBox.classList.remove('d-none');
+      });
+    }
+
+    refreshSummary();
+  })();
+</script>                
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3>Cocoa Cafe</h3>
+                    <p>Coffee, desserts, and snacks in Virar West.</p>
+                    <p>Phone: [+918007890850]</p>
+                    <p>Email: [cocoa_cafe@gmail.com]</p>
+                </div>
+                <div>
+                    <h3>Pages</h3>
+                    <ul class="footer-links">
+                        <li><a href="./index.html">Home</a></li>
+                        <li><a href="./menu.html">Menu</a></li>
+                        <li><a href="./about.html">About</a></li>
+                        <li><a href="./contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Quick Actions</h3>
+                    <ul class="footer-links">
+                        <li><a href="./contact.html">Book a Table</a></li>
+                        <li><a href="https://wa.me/+918007890850">WhatsApp Order</a></li>
+                        <li><a href="https://maps.google.com/?q=Virar+West+Cocoa+Cafe">Google Maps</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="footer-note">Cocoa Cafe - Virar West. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
