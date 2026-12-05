@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cocoa Cafe | Coffee, Desserts &amp; Snacks in Virar West</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="cocoa_cafe.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="./index.html" class="brand-name">Cocoa Cafe</a>
+               
+                <ul id="navLinks" class="nav-list">
+                    <li><a href="./index.html" class="nav-link active-page">Home</a></li>
+                    <li><a href="./menu.html" class="nav-link">Menu</a></li>
+                    <li><a href="./about.html" class="nav-link">About</a></li>
+                    <li><a href="./contact.html" class="nav-link">Contact</a></li>
+                </ul>
+
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Freshly Brewed Coffee &amp; Handcrafted Desserts</h1>
+                    <p class="hero-subtitle">Welcome to Cocoa Cafe in Virar West—cozy dine-in moments and quick online orders every day.</p>
+                    <div class="cta-group">
+                        <a href="./contact.html" class="cta-primary">Book Now</a>
+                       
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Customer Favorites</h2>
+                    <p>Popular picks from our coffee bar, dessert counter, and snack kitchen.</p>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-12 col-md-4">
+                        <article class="cafe-card">
+        
+                            <h3>Signature Espresso Latte</h3>
+                            <p>Rich roasted coffee blended with smooth steamed milk.</p>
+                            <p class="price-tag">₹200</p>
+                        </article>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <article class="cafe-card">
+                           
+                            <h3>Belgium Hot Chocolate</h3>
+                            <p>Dark Belgian chocolate hot cocoa; also served with torched marshmallow & optional croissant/tiramisu add-ons</p>
+                            <p class="price-tag">₹300</p>
+                        </article>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <article class="cafe-card">
+                           
+                            <h3>Hazelnut Irish Coffee</h3>
+                            <p>Bold coffee topped with smooth hazelnut cream.</p>
+                            <p class="price-tag">₹300</p>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="center-cta">
+                    <a href="./menu.html" class="cta-primary">View Full Menu</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section alt-surface">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Inside Cocoa Cafe</h2>
+                    <p>Explore our cozy Virar West space, coffee pours, and sweet treats.</p>
+                </div>
+
+               <div class="slider-box">
+  <img id="sliderImage" class="slider-img" src=":images:gallery-1.jpeg" alt="Cozy seating area and warm lighting inside Cocoa Cafe">
+  <p id="sliderCaption">Cozy seating in Virar West</p>
+  <button type="button" id="nextSlideBtn" class="slider-btn">Next</button>
+                   <script>
+  const slides = [
+    {
+      src: ":images:gallery-1.jpeg",
+      alt: "Cozy seating area and warm lighting inside Cocoa Cafe",
+      caption: "Cozy seating in Virar West"
+    },
+    {
+      src: ":images:gallery-2.jpeg",
+      alt: "Fresh coffee and dessert table setup at Cocoa Cafe",
+      caption: "Fresh coffee and dessert table"
+    },
+    {
+      src: ":images:gallery-3.jpeg",
+      alt: "Evening snack and drink spread at Cocoa Cafe",
+      caption: "Evening snack and drink spread"
+    }
+  ];
+
+  const sliderImg = document.getElementById("sliderImage");
+  const sliderCaption = document.getElementById("sliderCaption");
+  const nextBtn = document.getElementById("nextSlideBtn");
+  let currentIndex = 0;
+
+  if (sliderImg && nextBtn) {
+    nextBtn.addEventListener("click", () => {
+      currentIndex = (currentIndex + 1) % slides.length;
+      sliderImg.src = slides[currentIndex].src;
+      sliderImg.alt = slides[currentIndex].alt;
+      if (sliderCaption) {
+        sliderCaption.textContent = slides[currentIndex].caption;
+      }
+    });
+  }
+</script>
+</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>What Guests Say</h2>
+                    <p>Feedback from our regulars who visit and order from Cocoa Cafe.</p>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-12 col-md-6">
+                        <article class="cafe-card testimonial-card">
+                            <p>The food, ambience and staff is so good.</p>
+                            <h3>Prathamesh Mejari</h3>
+                        </article>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <article class="cafe-card testimonial-card">
+                            <p>Aesthetic Place and loved the food</p>
+                            <h3>Vishal Khandhar</h3>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section alt-surface">
+            <div class="container">
+                <div class="visit-box">
+                    <h2>Visit Us in Virar West</h2>
+                    <p><strong>Address:</strong> [Shop 4, Krishna Kutir, Near Old Viva College, Virar, Mumbai]</p>
+                    <p><strong>Opening Hours:</strong> [ Mon-Sun, 10:00 AM - 10:30 PM]</p>
+                    <div class="cta-group">
+                        <a href="https://maps.google.com/?q=Virar+West+Cocoa+Cafe" class="cta-primary">Open Map</a>
+                        <a href="tel:+918007890850" class="cta-secondary">Call Us</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3>Cocoa Cafe</h3>
+                    <p>Coffee, desserts, and snacks in Virar West.</p>
+                    <p>Phone: [ +91 8007890852]</p>
+                    <p>Email: [cocoa_cafe@gmail.com]</p>
+                </div>
+                <div>
+                    <h3>Pages</h3>
+                    <ul class="footer-links">
+                        <li><a href="./index.html">Home</a></li>
+                        <li><a href="./menu.html">Menu</a></li>
+                        <li><a href="./about.html">About</a></li>
+                        <li><a href="./contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Quick Actions</h3>
+                    <ul class="footer-links">
+                        <li><a href="./contact.html">Book a Table</a></li>
+                        <li><a href="https://wa.me/8007890850">WhatsApp Order</a></li>
+                        <li><a href="https://maps.google.com/?q=Virar+West+Cocoa+Cafe">Google Maps</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="footer-note">Cocoa Cafe - Virar West. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
